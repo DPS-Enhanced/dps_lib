@@ -1,6 +1,6 @@
 # dps_lib
 
-The DPS look, and a few helpers Qbox does not have.
+The DPS look, short sounds, and a few helpers Qbox does not have.
 
 ## What it is for
 
@@ -20,6 +20,8 @@ directly.
 | `exports.dps_lib:GetCitizenId(source)` | server | The citizen ID: the key to store against |
 | `exports.dps_lib:GetFullName(source)` | server | `Firstname Lastname` of the loaded character |
 | `web/dps.css` | web pages | The DPS colours and panel, row, input and button styles |
+| `exports.dps_lib:PlaySound(target, name, volume)` | server | Plays a short sound for one player |
+| `exports.dps_lib:PlaySoundNear(coords, radius, name, volume)` | server | Plays it for everyone near a place, quieter with distance |
 
 `wanted` can be one job name, a list, or a table of names and lowest grades:
 
@@ -29,6 +31,41 @@ exports.dps_lib:HasJob(source, 'police', 2)                   -- grade 2 or abov
 exports.dps_lib:HasJob(source, { 'police', 'sheriff' }, 0, true) -- either job, on duty
 exports.dps_lib:HasJob(source, { police = 2, sheriff = 0 })   -- a lowest grade for each
 ```
+
+## Sounds
+
+Short named sounds, such as the click of handcuffs. They are files in `web/sounds`, played by a
+hidden page in the player's game.
+
+**Only the server can play a sound on someone else.** A server script calls one of the two
+exports:
+
+```lua
+exports.dps_lib:PlaySound(source, 'Cuff', 0.3)                 -- one player
+exports.dps_lib:PlaySoundNear(coords, 10.0, 'Cuff', 0.3)       -- everyone within 10 metres
+```
+
+Volume runs from 0 to 0.6 and is capped there. A name that is not on the list is never sent to
+anyone.
+
+**It takes the place of the old InteractSound script.** Qbox scripts still fire its events, and
+stock Qbox no longer ships it, so those sounds are silent on a stock server. `dps_lib` answers
+to the two events that are safe, so the cuffs, the speed camera and the medical script work with
+no change:
+
+| Old event | What a player's game can do with it |
+|---|---|
+| `InteractSound_SV:PlayOnSource` | Play a sound on itself |
+| `InteractSound_SV:PlayWithinDistance` | Play a sound near itself, up to 20 metres |
+
+Two old events are **left out on purpose**: play on every player, and play on a player of your
+choice. In the old script any player could use them, at any volume, on the whole server. A
+player's game is also limited to 8 sounds in any 5 seconds.
+
+The sounds that ship: `Cuff`, `Uncuff`, `demo` and `speedcamera`. To add one, put `<name>.ogg` in
+`web/sounds` and add the name to the list at the top of `server/sound.lua`.
+
+No outside script is loaded. The old one fetched a library from the internet each time it started.
 
 ## Requirements
 
@@ -50,8 +87,17 @@ an issue and paste the line.
 There is no config file. To change the colours, see
 [Change the look](../../../docs/change-the-look.md).
 
+## Credit
+
+The four sound files in `web/sounds` come from
+[interact-sound](https://github.com/qbcore-framework/interact-sound), MIT licence, copyright
+2017 Scott Plunkett. The idea of playing sounds through a hidden page is his. The code here is
+written fresh. His licence text is in `web/sounds/LICENSE-interact-sound.txt`.
+
 ## Recent changes
 
+- **29 November 2026, v0.2.0.** Sounds. `PlaySound` and `PlaySoundNear`, and the two safe
+  InteractSound events. Starts clean. Not yet heard in game.
 - **27 November 2026.** First version: theme, `HasJob`, `GetCitizenId`, `GetFullName`, shared style
   sheet. Starts clean on FiveM for GTAV Enhanced (Cfx Server build 177). Not yet used by another
   resource, and the style sheet has not been loaded from another resource's page yet.
