@@ -34,8 +34,9 @@ exports.dps_lib:HasJob(source, { police = 2, sheriff = 0 })   -- a lowest grade 
 
 ## Sounds
 
-Short named sounds, such as the click of handcuffs. They are files in `web/sounds`, played by a
-hidden page in the player's game.
+Short named sounds, such as the click of handcuffs. `dps_lib` decides who hears what. The
+[DPS HUD](https://github.com/DPS-Enhanced/dps_hud) plays them, from its own page, so the city
+needs no second hidden page only for sound. `dps_lib` has no page of its own.
 
 **Only the server can play a sound on someone else.** A server script calls one of the two
 exports:
@@ -63,13 +64,14 @@ choice. In the old script any player could use them, at any volume, on the whole
 player's game is also limited to 8 sounds in any 5 seconds.
 
 The sounds that ship: `Cuff`, `Uncuff`, `demo` and `speedcamera`. To add one, put `<name>.ogg` in
-`web/sounds` and add the name to the list at the top of `server/sound.lua`.
+`web/sounds` in `dps_hud` and add the name to the list at the top of `server/sound.lua` here.
 
 No outside script is loaded. The old one fetched a library from the internet each time it started.
 
 ## Requirements
 
 - [qbx_core](https://github.com/Qbox-project/qbx_core)
+- [dps_hud](https://github.com/DPS-Enhanced/dps_hud), which plays the sounds
 
 ## Install
 
@@ -89,13 +91,16 @@ There is no config file. To change the colours, see
 
 ## Credit
 
-The four sound files in `web/sounds` come from
+The four sound files come from
 [interact-sound](https://github.com/qbcore-framework/interact-sound), MIT licence, copyright
-2017 Scott Plunkett. The idea of playing sounds through a hidden page is his. The code here is
-written fresh. His licence text is in `web/sounds/LICENSE-interact-sound.txt`.
+2017 Scott Plunkett. The idea of playing sounds through a page is his. The code here is written
+fresh. The files and his licence text now live in `dps_hud`, in `web/sounds`.
 
 ## Recent changes
 
+- **29 November 2026, v0.3.0.** The sounds now play from the DPS HUD's page. `dps_lib` no longer
+  has a page of its own, so the city has one screen layer fewer. Nothing changes for a script
+  that plays a sound.
 - **29 November 2026, v0.2.0.** Sounds. `PlaySound` and `PlaySoundNear`, and the two safe
   InteractSound events. Starts clean. Not yet heard in game.
 - **27 November 2026.** First version: theme, `HasJob`, `GetCitizenId`, `GetFullName`, shared style
