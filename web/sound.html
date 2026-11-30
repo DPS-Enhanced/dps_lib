@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dps_lib sound</title>
+<style>html, body { margin: 0; background: transparent; }</style>
+</head>
+<body>
+<script>
+// A hidden page that plays short sounds. It shows nothing and takes no input.
+// It only plays files from its own sounds folder, and only when dps_lib's own code asks.
+// No outside script is loaded.
+
+const playing = new Map();
+
+window.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || data.action !== 'sound') return;
+
+  // A plain file name only: letters, digits and underscore. Nothing that could leave the folder.
+  if (typeof data.name !== 'string' || !/^[A-Za-z0-9_]{1,40}$/.test(data.name)) return;
+
+  const volume = Math.max(0, Math.min(0.6, Number(data.volume) || 0));
+  if (volume === 0) return;
+
+  // The same sound asked for again restarts, so two cuff clicks do not pile up.
+  const old = playing.get(data.name);
+  if (old) old.pause();
+
+  const audio = new Audio('sounds/' + data.name + '.ogg');
+  audio.volume = volume;
+  audio.addEventListener('ended', () => playing.delete(data.name));
+  playing.set(data.name, audio);
+  audio.play().catch(() => playing.delete(data.name));
+});
+</script>
+</body>
+</html>
