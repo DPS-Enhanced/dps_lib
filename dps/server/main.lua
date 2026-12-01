@@ -58,5 +58,9 @@ CreateThread(function()
     local passed = 0
     for i = 1, #checks do if checks[i] then passed = passed + 1 end end
     local colour = passed == #checks and '^2' or '^1'
-    print(('%s[dps_lib]^7 v%s ready, self-check %d/%d'):format(colour, GetResourceMetadata(GetCurrentResourceName(), 'version', 0), passed, #checks))
+    -- The manifest's version is the ox_lib release this build is made from. The DPS build's
+    -- own number is dps_version, and that is the one to show here.
+    local resource = GetCurrentResourceName()
+    print(('%s[dps_lib]^7 v%s (ox_lib %s) ready, self-check %d/%d'):format(colour,
+        GetResourceMetadata(resource, 'dps_version', 0), GetResourceMetadata(resource, 'version', 0), passed, #checks))
 end)
