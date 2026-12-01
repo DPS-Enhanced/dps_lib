@@ -51,6 +51,17 @@
   font-weight: 700;
 }
 
+/* For a picture of one prompt, taken by a browser with no window. See features/dev/preview.ts.
+   A plain dusk sky and road in place of the game, and no developer drawer button. Never set
+   in game. */
+body[data-preview='picture'] #root {
+  background-image: linear-gradient(180deg, #5d7fa8 0%, #c4a68c 58%, #46454b 60%, #2f2f35 100%) !important;
+}
+
+body[data-preview='picture'] .mantine-ActionIcon-filled {
+  display: none !important;
+}
+
 /* Parts that only the DPS look shows. */
 .dps-notify-mark,
 .dps-progress-pct,
@@ -448,6 +459,135 @@
   margin-right: 12px;
   border-radius: 3px;
   background: var(--fill);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   List menu: the plain keyboard menu, lib.registerMenu. An admin menu is one of these.
+   The same pane as the context menu: a title with the small mark, rows on haze, and the row
+   the keyboard is on lit cream. It is moved with the arrow keys, so "lit" follows focus.
+   --------------------------------------------------------------------------------------------- */
+
+[data-look='second'] .dps-list {
+  zoom: var(--dps-scale, 1);
+  width: 384px;
+  filter: var(--lift);
+}
+
+[data-look='second'] .dps-list-head {
+  justify-content: flex-start;
+  width: auto;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: var(--corner) var(--corner) 0 0;
+  background-color: var(--haze-pane);
+  text-align: left;
+}
+
+[data-look='second'] .dps-list-title {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cream);
+  font-family: var(--label);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* The mark beside the title: the same small block as on a notification. */
+[data-look='second'] .dps-list-title::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  margin-right: 12px;
+  border-radius: 3px;
+  background: var(--fill);
+}
+
+/* The rows. The edge runs under the last thing in the pane: the rows, or the "more" strip. */
+[data-look='second'] .dps-list-body {
+  border-radius: 0 0 var(--corner) var(--corner);
+  background-color: var(--haze-pane);
+  box-shadow: var(--edge-line);
+}
+
+[data-look='second'] .dps-list-body > div > div {
+  gap: 2px;
+  padding: 2px 8px 10px;
+}
+
+[data-look='second'] .dps-list-row {
+  height: 44px;
+  padding: 0;
+  border-radius: var(--corner-row);
+  background-color: transparent;
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 160ms var(--tide), color 160ms var(--tide);
+}
+
+[data-look='second'] .dps-list-row *,
+[data-look='second'] .dps-list-row .mantine-Text-root {
+  color: inherit;
+}
+
+/* Lit, not tinted: the row the keyboard is on. */
+[data-look='second'] .dps-list-row:focus {
+  background-color: var(--cream);
+  color: var(--navy);
+  font-weight: 700;
+  outline: none;
+}
+
+/* The small name above a value that can be stepped through, and the "2/5" beside it. */
+[data-look='second'] .dps-list-label {
+  font-family: var(--label);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+[data-look='second'] .dps-list-count {
+  font-family: var(--number);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "There is more below": a short strip that carries the pane's edge when it is there. */
+[data-look='second'] .dps-list-more {
+  height: 22px;
+  border-radius: 0 0 var(--corner) var(--corner);
+  background-color: var(--haze-pane);
+  box-shadow: var(--edge-line);
+}
+
+[data-look='second'] .dps-list-more svg {
+  color: var(--cream-quiet);
+  font-size: 14px;
+}
+
+/* With the "more" strip under them, the rows are no longer the foot of the pane. */
+[data-look='second'] .dps-list-body:not(:last-child) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* The line of help that follows the row in focus. */
+[data-look='second'] .dps-list-tip {
+  /* It scales with the screen like the menu it belongs to. */
+  zoom: var(--dps-scale, 1);
+  border-radius: var(--corner-row);
+  background-color: var(--haze-pane);
+  box-shadow: inset 0 -2px 0 0 var(--cream-faint);
+  color: var(--cream);
+  font-size: 14px;
 }
 
 /* Back and close: quiet blocks that light up. */

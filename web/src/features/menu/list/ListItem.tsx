@@ -74,7 +74,7 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
   return (
     <Box
       tabIndex={index}
-      className={classes.buttonContainer}
+      className={`${classes.buttonContainer} dps-list-row`}
       key={`item-${index}`}
       ref={(element: HTMLDivElement) => {
         if (ref)
@@ -100,7 +100,7 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
         {Array.isArray(item.values) ? (
           <Group position="apart" w="100%">
             <Stack spacing={0} justify="space-between">
-              <Text className={classes.label}>{item.label}</Text>
+              <Text className={`${classes.label} dps-list-label`}>{item.label}</Text>
               <Text>
                 {typeof item.values[scrollIndex] === 'object'
                   ? // @ts-ignore for some reason even checking the type TS still thinks it's a string
@@ -110,7 +110,7 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
             </Stack>
             <Group spacing={1} position="center">
               <LibIcon icon="chevron-left" className={classes.chevronIcon} />
-              <Text className={classes.scrollIndexValue}>
+              <Text className={`${classes.scrollIndexValue} dps-list-count`}>
                 {scrollIndex + 1}/{item.values.length}
               </Text>
               <LibIcon icon="chevron-right" className={classes.chevronIcon} />

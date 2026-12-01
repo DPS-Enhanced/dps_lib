@@ -54,3 +54,7 @@ createRoot(root!).render(
     </LocaleProvider>
   </StrictMode>
 );
+
+// DPS: in a browser, "#show=menu" on the end of the address opens that prompt with no click.
+// See features/dev/preview.ts.
+if (isEnvBrowser()) import('./features/dev/preview').then((preview) => preview.showFromAddress());

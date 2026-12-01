@@ -24,8 +24,8 @@ const Header: React.FC<{ title: string }> = ({ title }) => {
   const { classes } = useStyles();
 
   return (
-    <Box className={classes.container}>
-      <Text className={classes.heading}>{title}</Text>
+    <Box className={`${classes.container} dps-list-head`}>
+      <Text className={`${classes.heading} dps-list-title`}>{title}</Text>
     </Box>
   );
 };

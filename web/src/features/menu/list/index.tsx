@@ -213,11 +213,11 @@ const ListMenu: React.FC = () => {
               : !!menu.items[selected].description
           }
           transitionDuration={0}
-          classNames={{ tooltip: classes.tooltip }}
+          classNames={{ tooltip: `${classes.tooltip} dps-list-tip` }}
         >
-          <Box className={classes.container}>
+          <Box className={`${classes.container} dps-list`}>
             <Header title={menu.title} />
-            <Box className={classes.buttonsWrapper} onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => moveMenu(e)}>
+            <Box className={`${classes.buttonsWrapper} dps-list-body`} onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => moveMenu(e)}>
               <FocusTrap active={visible}>
                 <Stack spacing={8} p={8} sx={{ overflowY: 'scroll' }}>
                   {menu.items.map((item, index) => (
@@ -237,7 +237,7 @@ const ListMenu: React.FC = () => {
               </FocusTrap>
             </Box>
             {menu.items.length > 6 && selected !== menu.items.length - 1 && (
-              <Box className={classes.scrollArrow}>
+              <Box className={`${classes.scrollArrow} dps-list-more`}>
                 <LibIcon icon="chevron-down" className={classes.scrollArrowIcon} />
               </Box>
             )}
