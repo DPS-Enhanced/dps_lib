@@ -58,6 +58,13 @@ body[data-preview='picture'] #root {
   background-image: linear-gradient(180deg, #5d7fa8 0%, #c4a68c 58%, #46454b 60%, #2f2f35 100%) !important;
 }
 
+/* A browser with no window stops the clock part way through a fade, so the card beside a row
+   is caught half faded in. For a picture it is simply shown. */
+body[data-preview='picture'] .dps-meta {
+  opacity: 1 !important;
+  transition: none !important;
+}
+
 body[data-preview='picture'] .mantine-ActionIcon-filled {
   display: none !important;
 }
@@ -459,6 +466,62 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
   margin-right: 12px;
   border-radius: 3px;
   background: var(--fill);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The card beside a menu row: the details that show when the pointer is on the row. The
+   character screen uses it for a character's job, money and phone number.
+   Two columns: the name small and quiet on the left, the value plain on the right. A thin
+   line between rows, so the eye can run across without losing its place.
+   --------------------------------------------------------------------------------------------- */
+
+[data-look='second'] .dps-meta {
+  zoom: var(--dps-scale, 1);
+  min-width: 250px;
+  padding: 10px 14px 12px;
+  border: 0;
+  border-radius: var(--corner);
+  background-color: var(--haze-pane);
+  box-shadow: var(--edge-line);
+  filter: var(--lift);
+  color: var(--cream);
+}
+
+[data-look='second'] .dps-meta-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 6px 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+[data-look='second'] .dps-meta-line + .dps-meta-line {
+  border-top: 1px solid rgba(242, 234, 217, 0.12);
+}
+
+[data-look='second'] .dps-meta-l {
+  flex: 0 0 auto;
+  color: var(--cream-quiet);
+  font-family: var(--label);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-look='second'] .dps-meta-v {
+  color: var(--cream);
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* The ": " is for the Flat look. Here the two columns do its job. */
+[data-look='second'] .dps-meta-sep {
+  display: none;
 }
 
 /* ---------------------------------------------------------------------------------------------

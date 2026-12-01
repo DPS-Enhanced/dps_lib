@@ -179,7 +179,10 @@ const ContextButton: React.FC<{
             </Group>
           </Button>
         </HoverCard.Target>
-        <HoverCard.Dropdown className={classes.dropdown}>
+        {/* DPS: each line of the card is a name and a value in their own parts, so the look can
+            set them in two columns. Run together as "Name: value" they read as a jumble once
+            there are more than a few. The ": " between them is kept for the Flat look. */}
+        <HoverCard.Dropdown className={`${classes.dropdown} dps-meta`}>
           {button.image && <Image src={button.image} />}
           {Array.isArray(button.metadata) ? (
             button.metadata.map(
@@ -188,8 +191,16 @@ const ContextButton: React.FC<{
                 index: number
               ) => (
                 <>
-                  <Text key={`context-metadata-${index}`}>
-                    {typeof metadata === 'string' ? `${metadata}` : `${metadata.label}: ${metadata?.value ?? ''}`}
+                  <Text key={`context-metadata-${index}`} className="dps-meta-line">
+                    {typeof metadata === 'string' ? (
+                      `${metadata}`
+                    ) : (
+                      <>
+                        <span className="dps-meta-l">{metadata.label}</span>
+                        <span className="dps-meta-sep">: </span>
+                        <span className="dps-meta-v">{metadata?.value ?? ''}</span>
+                      </>
+                    )}
                   </Text>
 
                   {typeof metadata === 'object' && metadata.progress !== undefined && (
@@ -206,8 +217,10 @@ const ContextButton: React.FC<{
             <>
               {typeof button.metadata === 'object' &&
                 Object.entries(button.metadata).map((metadata: { [key: string]: any }, index) => (
-                  <Text key={`context-metadata-${index}`}>
-                    {metadata[0]}: {metadata[1]}
+                  <Text key={`context-metadata-${index}`} className="dps-meta-line">
+                    <span className="dps-meta-l">{metadata[0]}</span>
+                    <span className="dps-meta-sep">: </span>
+                    <span className="dps-meta-v">{metadata[1]}</span>
                   </Text>
                 ))}
             </>
