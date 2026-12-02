@@ -1,108 +1,130 @@
 # dps_lib
 
-The DPS look, short sounds, and a few helpers Qbox does not have.
+The DPS library, for FiveM for GTAV Enhanced. One resource that gives a city its prompts, its
+shared helpers, and the DPS look.
 
-## What it is for
+It is built on [ox_lib](https://github.com/overextended/ox_lib) by Overextended, release 3.42.2.
 
-Every DPS resource should look the same and ask the same questions the same way. `dps_lib` holds
-the parts they share, so each resource does not carry its own copy.
+## What it is
 
-It is **not** a layer over Qbox. For players, money, jobs and notices, call `exports.qbx_core`
-directly.
+Most scripts have no screen of their own. They ask a shared library for a notification, a menu,
+a progress bar or a key hint. So the library decides how most of a city looks.
 
-## What it does
+`dps_lib` is that library, with every prompt redrawn to match the
+[DPS HUD](https://github.com/DPS-Enhanced/dps_hud), plus a small kit of DPS helpers.
+
+It used to be two resources: our build of ox_lib, and a small `dps_lib` kit. They are one now.
+
+## It answers to the name ox_lib
+
+Every script asks for this library by the name `ox_lib`:
+
+```lua
+shared_script '@ox_lib/init.lua'
+exports.ox_lib:notify(...)
+dependency 'ox_lib'
+```
+
+`dps_lib` answers to that name. **No script needs a change.**
+
+**Do not also run a resource that is really called `ox_lib`.** Take that folder out of your
+resources. Two resources claiming one name is how a city ends up with two of something.
+
+## Install
+
+1. Take the `ox_lib` folder out of your resources.
+2. Put `dps_lib` in.
+3. In `server.cfg`, where you had `ensure ox_lib`, write:
+
+```
+ensure dps_lib
+```
+
+It must start before every script that uses it, the same as ox_lib did.
+
+The built page ships in `web/build`, so there is nothing to build.
+
+## The prompts
+
+Each one is drawn from the same values as the HUD's status strip: a block of dark haze, a thin
+orange edge along the bottom, short labels in narrow slanted capitals, soft corners only at the
+outer ends. Orange is a level, or the one thing to press.
+
+| Prompt | How it is drawn |
+|---|---|
+| Notification | A block joined to the right edge of the screen. A small mark says the kind. |
+| Key hint | The key is an orange block joined to its words. Several stack. |
+| Progress bar | One block. The fill is how far along it is. |
+| Progress circle | A ring that fills orange, with the number in the middle |
+| Context menu | A pane with the edge. The row in focus lights up cream and shows one orange block with a verb. |
+| Input box, confirm box | The same pane. Confirm is the one orange block. Cancel is plain words. |
+| Skill check | A thin cream ring. The zone to hit and the key are orange. |
+| Radial | A disc of haze. The wedge under the pointer lights up. |
+
+**Two rules for notifications.** At most four show in one corner. Older ones fold into one
+line, "+2 more", so the stack never grows down into the key hint. An error or a warning folds
+last.
+
+**Not restyled yet:** the plain list menu, `lib.registerMenu`. It works, in ox_lib's own look.
+
+The look is all in `web/src/looks.css`. More about it is in `dps/LOOK.md`.
+
+## The DPS kit
+
+A few helpers Qbox does not have. They live in the `dps` folder.
 
 | Call | Side | What you get |
 |---|---|---|
 | `exports.dps_lib:GetTheme()` | both | The DPS colours as a table |
 | `exports.dps_lib:HasJob(source, wanted, minGrade, needDuty)` | server | `true` if the player holds the job, at that grade or above, and is on duty if you ask |
 | `exports.dps_lib:HasJob(wanted, minGrade, needDuty)` | client | The same, for the local player |
-| `exports.dps_lib:GetCitizenId(source)` | server | The citizen ID: the key to store against |
-| `exports.dps_lib:GetFullName(source)` | server | `Firstname Lastname` of the loaded character |
-| `web/dps.css` | web pages | The DPS colours and panel, row, input and button styles |
+| `exports.dps_lib:GetCitizenId(source)` | server | The citizen ID |
+| `exports.dps_lib:GetFullName(source)` | server | First and last name of the loaded character |
 | `exports.dps_lib:PlaySound(target, name, volume)` | server | Plays a short sound for one player |
-| `exports.dps_lib:PlaySoundNear(coords, radius, name, volume)` | server | Plays it for everyone near a place, quieter with distance |
+| `exports.dps_lib:PlaySoundNear(coords, radius, name, volume)` | server | Plays it for everyone near a place |
+| `web/dps.css` | web pages | The DPS colours and panel, row, input and button styles |
 
-`wanted` can be one job name, a list, or a table of names and lowest grades:
+The kit's own notes are in `dps/KIT.md`.
 
-```lua
-exports.dps_lib:HasJob(source, 'police')                      -- any grade
-exports.dps_lib:HasJob(source, 'police', 2)                   -- grade 2 or above
-exports.dps_lib:HasJob(source, { 'police', 'sheriff' }, 0, true) -- either job, on duty
-exports.dps_lib:HasJob(source, { police = 2, sheriff = 0 })   -- a lowest grade for each
-```
+The kit calls `qbx_core` and `dps_hud` only at the moment a helper is used. It does not need
+them to start, and it cannot: both of them need this library to start first.
 
-## Sounds
+## Everything else ox_lib does
 
-Short named sounds, such as the click of handcuffs. `dps_lib` decides who hears what. The
-[DPS HUD](https://github.com/DPS-Enhanced/dps_hud) plays them, from its own page, so the city
-needs no second hidden page only for sound. `dps_lib` has no page of its own.
+All of it is here, unchanged: `lib.callback`, `lib.zones`, `lib.points`, `lib.cache`,
+`lib.addKeybind`, `lib.locale`, and the rest. See
+[the ox_lib documentation](https://overextended.dev/ox_lib). The original README is kept in
+`dps/OX_LIB_README.md`.
 
-**Only the server can play a sound on someone else.** A server script calls one of the two
-exports:
+## What was changed from ox_lib
 
-```lua
-exports.dps_lib:PlaySound(source, 'Cuff', 0.3)                 -- one player
-exports.dps_lib:PlaySoundNear(coords, 10.0, 'Cuff', 0.3)       -- everyone within 10 metres
-```
-
-Volume runs from 0 to 0.6 and is capped there. A name that is not on the list is never sent to
-anyone.
-
-**It takes the place of the old InteractSound script.** Qbox scripts still fire its events, and
-stock Qbox no longer ships it, so those sounds are silent on a stock server. `dps_lib` answers
-to the two events that are safe, so the cuffs, the speed camera and the medical script work with
-no change:
-
-| Old event | What a player's game can do with it |
+| Change | Why |
 |---|---|
-| `InteractSound_SV:PlayOnSource` | Play a sound on itself |
-| `InteractSound_SV:PlayWithinDistance` | Play a sound near itself, up to 20 metres |
+| `web/src/looks.css`, and three font files | The DPS look for every prompt |
+| `web/src/features/notifications` | The limit of four, and "+N more" |
+| The manifest: name, `provide 'ox_lib'`, the kit's files | So it is one resource called `dps_lib` |
+| `resource/version/server.lua` | It no longer asks Overextended's repository for a newer ox_lib. A newer ox_lib is not an update to this build. |
+| `.gitignore` | The built page is kept in the repo, so there is nothing to build to install it |
 
-Two old events are **left out on purpose**: play on every player, and play on a player of your
-choice. In the old script any player could use them, at any volume, on the whole server. A
-player's game is also limited to 8 sounds in any 5 seconds.
+Every other file is as Overextended wrote it.
 
-The sounds that ship: `Cuff`, `Uncuff`, `demo` and `speedcamera`. To add one, put `<name>.ogg` in
-`web/sounds` in `dps_hud` and add the name to the list at the top of `server/sound.lua` here.
+The manifest's `version` stays at the ox_lib release this is built from, 3.42.2. Other scripts
+read that number to check ox_lib is new enough. The DPS build's own number is `dps_version`.
 
-No outside script is loaded. The old one fetched a library from the internet each time it started.
+## Credit and licence
 
-## Requirements
+**ox_lib** is by [Linden](https://github.com/thelindat), [Luke](https://github.com/LukeWasTakenn)
+and contributors, at [Overextended](https://github.com/overextended). Nearly all of this
+resource is their work. If it is useful to you, they take
+[sponsorship here](https://ko-fi.com/thelindat).
 
-- [qbx_core](https://github.com/Qbox-project/qbx_core)
-- [dps_hud](https://github.com/DPS-Enhanced/dps_hud), which plays the sounds
+- The parts that come from ox_lib are under **LGPL-3.0-or-later**. The full text is in
+  `LICENSE-ox_lib-LGPL-3.0`. Their notice is in `NOTICE.md`.
+- The DPS kit in the `dps` folder is under **GPL-3.0-or-later**. The full text is in `LICENSE`.
+- The fonts: Barlow Condensed and Unbounded, under the SIL Open Font License. The licence text
+  is beside the font files.
 
-## Install
+## Known limits
 
-It comes with the pack. `ensure [dps]` starts it. On start the server console prints:
-
-```
-[dps_lib] v0.1.0 ready, self-check 9/9
-```
-
-The self-check runs the job rule against sample data on your server. If it does not say 9/9, open
-an issue and paste the line.
-
-## Configuration
-
-There is no config file. To change the colours, see
-[Change the look](../../../docs/change-the-look.md).
-
-## Credit
-
-The four sound files come from
-[interact-sound](https://github.com/qbcore-framework/interact-sound), MIT licence, copyright
-2017 Scott Plunkett. The idea of playing sounds through a page is his. The code here is written
-fresh. The files and his licence text now live in `dps_hud`, in `web/sounds`.
-
-## Recent changes
-
-- **29 November 2026, v0.3.0.** The sounds now play from the DPS HUD's page. `dps_lib` no longer
-  has a page of its own, so the city has one screen layer fewer. Nothing changes for a script
-  that plays a sound.
-- **29 November 2026, v0.2.0.** Sounds. `PlaySound` and `PlaySoundNear`, and the two safe
-  InteractSound events. Starts clean. Not yet heard in game.
-- **27 November 2026.** First version: theme, `HasJob`, `GetCitizenId`, `GetFullName`, shared style
-  sheet. Starts clean on FiveM for GTAV Enhanced (Cfx Server build 177). Not yet used by another
-  resource, and the style sheet has not been loaded from another resource's page yet.
+- **Not yet tried in game as one resource.**
+- The plain list menu is not restyled.
