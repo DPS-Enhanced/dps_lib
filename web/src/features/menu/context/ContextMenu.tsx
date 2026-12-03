@@ -107,7 +107,7 @@ const ContextMenu: React.FC = () => {
     <Box className={`${classes.container} dps-context`}>
       <ScaleFade visible={visible}>
         <Box className={`${classes.panel} dps-panel`}>
-          <Flex className={classes.header}>
+          <Flex className={`${classes.header} dps-context-head`}>
             <Box className={classes.titleContainer}>
               <Text className={`${classes.titleText} dps-title`}>
                 <ReactMarkdown components={MarkdownComponents}>{contextMenu.title}</ReactMarkdown>
@@ -118,8 +118,8 @@ const ContextMenu: React.FC = () => {
             )}
             <HeaderButton icon="xmark" canClose={contextMenu.canClose} iconSize={14} handleClick={closeContext} />
           </Flex>
-          <Box className={classes.buttonsContainer}>
-            <Stack className={classes.buttonsFlexWrapper}>
+          <Box className={`${classes.buttonsContainer} dps-context-scroll`}>
+            <Stack className={`${classes.buttonsFlexWrapper} dps-cards`}>
               {Object.entries(contextMenu.options).map((option, index) => (
                 <ContextButton option={option} key={`context-item-${index}`} />
               ))}
