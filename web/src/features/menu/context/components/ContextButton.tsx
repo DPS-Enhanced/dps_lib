@@ -140,7 +140,7 @@ const ContextButton: React.FC<{
                 {(button.title || Number.isNaN(+buttonKey)) && (
                   <Group className={classes.buttonGroup}>
                     {button?.icon && (
-                      <Stack className={classes.buttonIconContainer}>
+                      <Stack className={`${classes.buttonIconContainer} dps-row-icon`}>
                         {typeof button.icon === 'string' && isIconUrl(button.icon) ? (
                           <img src={button.icon} className={classes.iconImage} alt="Missing img" />
                         ) : (
@@ -154,13 +154,13 @@ const ContextButton: React.FC<{
                         )}
                       </Stack>
                     )}
-                    <Text className={classes.buttonTitleText}>
+                    <Text className={`${classes.buttonTitleText} dps-card-label`}>
                       <ReactMarkdown components={MarkdownComponents}>{button.title || buttonKey}</ReactMarkdown>
                     </Text>
                   </Group>
                 )}
                 {button.description && !stateAtRight && (
-                  <Text className={classes.description}>
+                  <Text className={`${classes.description} dps-row-line`}>
                     <ReactMarkdown components={MarkdownComponents}>{button.description}</ReactMarkdown>
                   </Text>
                 )}

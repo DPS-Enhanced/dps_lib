@@ -84,7 +84,7 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
     >
       <Group spacing={15} noWrap className={classes.buttonWrapper}>
         {item.icon && (
-          <Box className={classes.iconContainer}>
+          <Box className={`${classes.iconContainer} dps-list-icon`}>
             {typeof item.icon === 'string' && isIconUrl(item.icon) ? (
               <img src={item.icon} alt="Missing image" className={classes.iconImage} />
             ) : (
@@ -97,9 +97,18 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
             )}
           </Box>
         )}
+        {/* DPS: in the DPS look a card is a name and, at most, one tag. The Flat pieces stay in the
+            page for the Flat look, and the style sheet shows one set or the other. */}
         {Array.isArray(item.values) ? (
-          <Group position="apart" w="100%">
-            <Stack spacing={0} justify="space-between">
+          <Group position="apart" w="100%" noWrap>
+            <Text className="dps-card-label dps-look-only">{item.label}</Text>
+            <span className="dps-tag dps-look-only">
+              {typeof item.values[scrollIndex] === 'object'
+                ? // @ts-ignore the same narrowing problem as below
+                  item.values[scrollIndex].label
+                : item.values[scrollIndex]}
+            </span>
+            <Stack spacing={0} justify="space-between" className="dps-flat-only">
               <Text className={`${classes.label} dps-list-label`}>{item.label}</Text>
               <Text>
                 {typeof item.values[scrollIndex] === 'object'
@@ -108,7 +117,7 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
                   : item.values[scrollIndex]}
               </Text>
             </Stack>
-            <Group spacing={1} position="center">
+            <Group spacing={1} position="center" className="dps-flat-only">
               <LibIcon icon="chevron-left" className={classes.chevronIcon} />
               <Text className={`${classes.scrollIndexValue} dps-list-count`}>
                 {scrollIndex + 1}/{item.values.length}
@@ -117,13 +126,16 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
             </Group>
           </Group>
         ) : item.checked !== undefined ? (
-          <Group position="apart" w="100%">
-            <Text>{item.label}</Text>
-            <CustomCheckbox checked={checked}></CustomCheckbox>
+          <Group position="apart" w="100%" noWrap>
+            <Text className="dps-card-label">{item.label}</Text>
+            <span className="dps-flat-only">
+              <CustomCheckbox checked={checked}></CustomCheckbox>
+            </span>
+            <span className={`dps-tag dps-look-only${checked ? ' on' : ''}`}>{checked ? 'On' : 'Off'}</span>
           </Group>
         ) : item.progress !== undefined ? (
           <Stack className={classes.progressStack} spacing={0}>
-            <Text className={classes.progressLabel}>{item.label}</Text>
+            <Text className={`${classes.progressLabel} dps-card-label`}>{item.label}</Text>
             <Progress
               value={item.progress}
               color={item.colorScheme || 'dark.0'}
@@ -131,7 +143,7 @@ const ListItem = forwardRef<Array<HTMLDivElement | null>, Props>(({ item, index,
             />
           </Stack>
         ) : (
-          <Text>{item.label}</Text>
+          <Text className="dps-card-label">{item.label}</Text>
         )}
       </Group>
     </Box>

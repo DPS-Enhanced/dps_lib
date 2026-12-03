@@ -70,6 +70,7 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
 }
 
 /* Parts that only the DPS look shows. */
+.dps-look-only,
 .dps-notify-mark,
 .dps-progress-pct,
 .dps-row-verb,
@@ -416,34 +417,46 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
    one orange block with a verb.
    --------------------------------------------------------------------------------------------- */
 
+/* The DPS Look's Menu part, the same as the list menu below: a title straight on the game and
+   one joined column of cards. There is no pane round them. */
 [data-look='second'] .dps-context {
   zoom: var(--dps-scale, 1);
-  width: 400px;
+  width: 408px;
 }
 
 [data-look='second'] .dps-context .dps-panel {
-  padding: 14px 8px 10px;
-  border-radius: var(--corner);
-  background-color: var(--haze-pane) !important;
-  box-shadow: var(--edge-line) !important;
+  padding: 0;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none !important;
   filter: var(--lift);
+}
+
+[data-look='second'] .dps-context .dps-context-head {
+  margin: 0;
+  padding: 0 8px 14px 0;
 }
 
 [data-look='second'] .dps-context .dps-title,
 [data-look='second'] .mantine-Modal-title {
   display: inline-flex;
   align-items: center;
-  padding: 0 8px;
+  padding: 0;
   border-radius: 0;
   background: none;
   color: var(--cream);
   font-family: var(--label) !important;
   font-style: italic;
   font-weight: 700 !important;
-  font-size: 26px !important;
-  line-height: 1.1;
+  font-size: 28px !important;
+  line-height: 1.05;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+
+/* On the game with nothing behind it, a title needs the soft shadow to read on a bright sky. */
+[data-look='second'] .dps-context .dps-title {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 
 [data-look='second'] .dps-context .dps-title p,
@@ -452,20 +465,39 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
   font-family: var(--label) !important;
   font-style: italic;
   font-weight: 700 !important;
-  font-size: 26px !important;
-  line-height: 1.1;
+  font-size: 28px !important;
+  line-height: 1.05;
 }
 
-/* The mark beside every title: the same small block as on a notification. */
+/* A box in the centre holds its title on haze, a size smaller. */
+[data-look='second'] .mantine-Modal-title,
+[data-look='second'] .mantine-Modal-title p {
+  font-size: 26px !important;
+}
+
+/* The mark beside every title: the upright bar in the fill colours. */
 [data-look='second'] .dps-context .dps-title::before,
 [data-look='second'] .mantine-Modal-title::before {
   content: '';
   flex: 0 0 auto;
-  width: 12px;
-  height: 12px;
-  margin-right: 12px;
+  width: 8px;
+  height: 40px;
+  margin-right: 14px;
   border-radius: 3px;
-  background: var(--fill);
+  background: linear-gradient(180deg, #ffc24a, #ff8a3d);
+}
+
+[data-look='second'] .mantine-Modal-title::before {
+  height: 30px;
+}
+
+/* Joined: a gap of two, and room on the right for the card in focus to slide out into. */
+[data-look='second'] .dps-context .dps-context-scroll {
+  padding-right: 8px;
+}
+
+[data-look='second'] .dps-context .dps-cards {
+  gap: 2px;
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -530,19 +562,26 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
    the keyboard is on lit cream. It is moved with the arrow keys, so "lit" follows focus.
    --------------------------------------------------------------------------------------------- */
 
+/* The DPS Look's Menu part: a title straight on the game, then one joined column of cards. No
+   pane round them. The values are the look's own, from its style sheet. */
+/* A menu opened in the world sits at least 24 in from the screen edge. */
 [data-look='second'] .dps-list {
   zoom: var(--dps-scale, 1);
-  width: 384px;
+  width: 408px;
+  max-height: none;
+  margin: 24px;
+  overflow: visible;
   filter: var(--lift);
 }
 
+/* The title: the orange mark, then the words, with a soft shadow so they read on a bright sky. */
 [data-look='second'] .dps-list-head {
   justify-content: flex-start;
   width: auto;
-  height: 52px;
-  padding: 0 16px;
-  border-radius: var(--corner) var(--corner) 0 0;
-  background-color: var(--haze-pane);
+  height: auto;
+  padding: 0 0 14px;
+  border-radius: 0;
+  background: none;
   text-align: left;
 }
 
@@ -553,44 +592,65 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
   font-family: var(--label);
   font-style: italic;
   font-weight: 700;
-  font-size: 26px;
-  line-height: 1.1;
+  font-size: 28px;
+  line-height: 1.05;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 
-/* The mark beside the title: the same small block as on a notification. */
+/* The mark beside a title: the upright bar in the fill colours. The only orange in the title. */
 [data-look='second'] .dps-list-title::before {
   content: '';
   flex: 0 0 auto;
-  width: 12px;
-  height: 12px;
-  margin-right: 12px;
+  width: 8px;
+  height: 40px;
+  margin-right: 14px;
   border-radius: 3px;
-  background: var(--fill);
+  background: linear-gradient(180deg, #ffc24a, #ff8a3d);
 }
 
-/* The rows. The edge runs under the last thing in the pane: the rows, or the "more" strip. */
+/* The column of cards. It has no back of its own: each card is its own block of haze. */
 [data-look='second'] .dps-list-body {
-  border-radius: 0 0 var(--corner) var(--corner);
-  background-color: var(--haze-pane);
-  box-shadow: var(--edge-line);
+  max-height: 446px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
-[data-look='second'] .dps-list-body > div > div {
+/* Joined: a gap of two, and room on the right for the card in focus to slide out into. */
+[data-look='second'] .dps-list-body .mantine-Stack-root {
   gap: 2px;
-  padding: 2px 8px 10px;
+  padding: 0 8px 0 0;
+  scrollbar-width: none;
 }
 
+[data-look='second'] .dps-list-body .mantine-Stack-root::-webkit-scrollbar {
+  display: none;
+}
+
+/* A card: haze, the orange edge along its foot, the name in the label face. */
 [data-look='second'] .dps-list-row {
-  height: 44px;
-  padding: 0;
-  border-radius: var(--corner-row);
-  background-color: transparent;
+  flex: 0 0 auto;
+  height: 62px;
+  padding: 0 11px 2px;
+  border-radius: 0;
+  background-color: var(--haze);
+  box-shadow: var(--edge-line);
   color: var(--cream);
-  font-size: 15px;
-  font-weight: 500;
-  transition: background-color 160ms var(--tide), color 160ms var(--tide);
+  scroll-margin: 0;
+  transition: background-color 180ms linear, color 180ms linear, transform 220ms var(--tide);
+}
+
+/* Soft corners only at the outer ends of the column. */
+[data-look='second'] .dps-list-row:first-child {
+  border-top-left-radius: var(--corner);
+  border-top-right-radius: var(--corner);
+}
+
+[data-look='second'] .dps-list-row:last-child {
+  border-bottom-left-radius: var(--corner);
+  border-bottom-right-radius: var(--corner);
 }
 
 [data-look='second'] .dps-list-row *,
@@ -598,12 +658,62 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
   color: inherit;
 }
 
-/* Lit, not tinted: the row the keyboard is on. */
+/* The name on a card: one line, capitals, cut with three dots if it is too long. */
+[data-look='second'] .dps-list-row .dps-card-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--label);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A card carries words only. */
+[data-look='second'] .dps-list-row .dps-list-icon {
+  display: none;
+}
+
+/* A setting's state, or the value it is on, is a tag at the end of its card. */
+[data-look='second'] .dps-list-row .dps-tag {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: rgba(242, 234, 217, 0.16);
+  color: var(--cream);
+  font-family: var(--label);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* On is lit cream, the same way focus is lit. Not orange, so any number can be on at once. */
+[data-look='second'] .dps-list-row .dps-tag.on {
+  background: var(--cream);
+  color: var(--navy);
+}
+
+/* Lit, not tinted: the card the keyboard is on turns cream and slides out. */
 [data-look='second'] .dps-list-row:focus {
   background-color: var(--cream);
   color: var(--navy);
-  font-weight: 700;
+  transform: translateX(8px);
   outline: none;
+}
+
+[data-look='second'] .dps-list-row:focus .dps-tag,
+[data-look='second'] .dps-list-row:focus .dps-tag.on {
+  background: var(--navy);
+  color: var(--cream);
 }
 
 /* The small name above a value that can be stepped through, and the "2/5" beside it. */
@@ -623,27 +733,29 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
   font-variant-numeric: tabular-nums;
 }
 
-/* "There is more below": a short strip that carries the pane's edge when it is there. */
+/* "There is more below": the last card in view fades out. The arrow strip is not drawn. */
 [data-look='second'] .dps-list-more {
-  height: 22px;
-  border-radius: 0 0 var(--corner) var(--corner);
-  background-color: var(--haze-pane);
-  box-shadow: var(--edge-line);
+  display: none;
 }
 
-[data-look='second'] .dps-list-more svg {
-  color: var(--cream-quiet);
-  font-size: 14px;
-}
-
-/* With the "more" strip under them, the rows are no longer the foot of the pane. */
 [data-look='second'] .dps-list-body:not(:last-child) {
-  border-radius: 0;
-  box-shadow: none;
+  -webkit-mask: linear-gradient(180deg, #000 78%, transparent 100%);
+  mask: linear-gradient(180deg, #000 78%, transparent 100%);
 }
 
-/* The line of help that follows the row in focus. */
+/* Parts drawn only in the Flat look, and parts drawn only in this one. */
+[data-look='second'] .dps-flat-only {
+  display: none !important;
+}
+
+[data-look='second'] .dps-look-only {
+  display: block;
+}
+
+/* The line of help that follows the row in focus. The look has no pop-up beside a card, so it
+   is not drawn: a card says what it is by its name. */
 [data-look='second'] .dps-list-tip {
+  display: none !important;
   /* It scales with the screen like the menu it belongs to. */
   zoom: var(--dps-scale, 1);
   border-radius: var(--corner-row);
@@ -668,15 +780,31 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
   color: var(--navy);
 }
 
+/* A card: haze, the orange edge along its foot, the name in the label face. A card with a
+   second line under its name grows to the tall size by itself. */
 [data-look='second'] .dps-row {
-  min-height: 40px;
-  padding: 4px 6px 4px 12px;
-  border-radius: var(--corner-row);
-  background: transparent !important;
+  height: auto;
+  min-height: 62px;
+  padding: 8px 16px 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--haze) !important;
+  box-shadow: var(--edge-line);
   color: var(--cream);
   font-size: 15px;
   font-weight: 500;
-  transition: background-color 200ms var(--tide), color 200ms var(--tide);
+  transition: background-color 180ms linear, color 180ms linear, transform 220ms var(--tide);
+}
+
+/* Soft corners only at the outer ends of the column. */
+[data-look='second'] .dps-cards > .dps-row:first-child {
+  border-top-left-radius: var(--corner);
+  border-top-right-radius: var(--corner);
+}
+
+[data-look='second'] .dps-cards > .dps-row:last-child {
+  border-bottom-left-radius: var(--corner);
+  border-bottom-right-radius: var(--corner);
 }
 
 [data-look='second'] .dps-row *,
@@ -684,39 +812,90 @@ body[data-preview='picture'] .mantine-ActionIcon-filled {
   color: inherit !important;
 }
 
-[data-look='second'] .dps-row .dps-row-state {
-  padding-right: 10px;
-  opacity: 0.65;
+/* A card carries words only. */
+[data-look='second'] .dps-row .dps-row-icon {
+  display: none;
+}
+
+/* The name: one line, capitals, cut with three dots if it is too long. */
+[data-look='second'] .dps-row .dps-card-label,
+[data-look='second'] .dps-row .dps-card-label p {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--label);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The second line: plain sentence case, quiet. */
+[data-look='second'] .dps-row .dps-row-line,
+[data-look='second'] .dps-row .dps-row-line p {
+  margin: 0;
   font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  opacity: 0.72;
+}
+
+/* A short state, like "Parked", is a tag at the end of its card. */
+[data-look='second'] .dps-row .dps-row-state {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: rgba(242, 234, 217, 0.16);
+  font-family: var(--label);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 [data-look='second'] .dps-row[data-disabled] {
   opacity: 0.45;
 }
 
-/* Lit, not tinted. */
+/* Lit, not tinted: the card in focus turns cream and slides out. */
 [data-look='second'] .dps-row:not([data-disabled]):hover,
 [data-look='second'] .dps-row:not([data-disabled]):focus-visible {
   background: var(--cream) !important;
   color: var(--navy);
-  font-weight: 700;
+  transform: translateX(8px);
 }
 
+[data-look='second'] .dps-row:not([data-disabled]):hover .dps-row-state,
+[data-look='second'] .dps-row:not([data-disabled]):focus-visible .dps-row-state {
+  background: var(--navy);
+  color: var(--cream) !important;
+}
+
+/* What pressing the card does. A tag on the lit card, navy like any tag there: orange is kept
+   for the edge, the title mark and the key to press. */
 [data-look='second'] .dps-row:not([data-disabled]):hover .dps-row-verb,
 [data-look='second'] .dps-row:not([data-disabled]):focus-visible .dps-row-verb {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  height: 28px;
-  padding: 0 12px;
+  padding: 3px 10px;
   border-radius: 5px;
-  background: var(--fill);
-  color: var(--navy) !important;
+  background: var(--navy);
+  color: var(--cream) !important;
   font-family: var(--label);
   font-style: italic;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
 }
