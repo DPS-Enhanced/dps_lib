@@ -1,7 +1,7 @@
 -- The DPS look, in one place. Every DPS resource that draws something reads its colours from here
--- (Lua) or from web/dps.css (NUI pages), so a server owner changes the look once.
+-- (Lua), so a server owner changes the look once. Pages follow the HUD look (design language v2).
 --
--- To restyle the whole suite: change the values below AND the matching variables in web/dps.css.
+-- To restyle the whole suite: change the values below.
 
 DpsTheme = {
     -- panels
