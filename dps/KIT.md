@@ -19,7 +19,6 @@ directly.
 | `exports.dps_lib:HasJob(wanted, minGrade, needDuty)` | client | The same, for the local player |
 | `exports.dps_lib:GetCitizenId(source)` | server | The citizen ID: the key to store against |
 | `exports.dps_lib:GetFullName(source)` | server | `Firstname Lastname` of the loaded character |
-| `web/dps.css` | web pages | The DPS colours and panel, row, input and button styles |
 | `exports.dps_lib:PlaySound(target, name, volume)` | server | Plays a short sound for one player |
 | `exports.dps_lib:PlaySoundNear(coords, radius, name, volume)` | server | Plays it for everyone near a place, quieter with distance |
 

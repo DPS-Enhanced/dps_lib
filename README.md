@@ -82,7 +82,6 @@ A few helpers Qbox does not have. They live in the `dps` folder.
 | `exports.dps_lib:GetFullName(source)` | server | First and last name of the loaded character |
 | `exports.dps_lib:PlaySound(target, name, volume)` | server | Plays a short sound for one player |
 | `exports.dps_lib:PlaySoundNear(coords, radius, name, volume)` | server | Plays it for everyone near a place |
-| `web/dps.css` | web pages | The DPS colours and panel, row, input and button styles |
 
 The kit's own notes are in `dps/KIT.md`.
 

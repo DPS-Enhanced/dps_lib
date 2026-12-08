@@ -46,9 +46,6 @@ files {
     'locales/*.json',
     'modules/*.lua',
     'modules/**/*.lua',
-    -- The shared DPS stylesheet. A page in another resource can load it:
-    --   <link rel="stylesheet" href="https://cfx-nui-dps_lib/web/dps.css">
-    'web/dps.css',
 }
 
 shared_script 'resource/init.lua'
