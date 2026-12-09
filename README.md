@@ -60,12 +60,19 @@ outer ends. Orange is a level, or the one thing to press.
 | Input box, confirm box | The same pane. Confirm is the one orange block. Cancel is plain words. |
 | Skill check | A thin cream ring. The zone to hit and the key are orange. |
 | Radial | A disc of haze. The wedge under the pointer lights up. |
+| List menu, `lib.registerMenu` | A title and rows, top left. The row in focus is cream. A switch or a choice sits at the end of its row. |
+
+What they look like. The pictures are from the built page in a browser, not the game.
+
+| | |
+|---|---|
+| **Notifications**<br>![Three notifications](docs/notifications.png) | **Key hint**<br>![A key hint](docs/key-hint.png)<br><br>**Progress bar**<br>![A progress bar](docs/progress-bar.png) |
+| **Context menu**<br>![A context menu](docs/context-menu.png) | **List menu**<br>![A list menu](docs/list-menu.png) |
+| **Radial**<br>![The radial menu](docs/radial.png) | **Progress circle**<br>![A progress circle](docs/progress-circle.png)<br><br>**Skill check**<br>![A skill check](docs/skill-check.png) |
 
 **Two rules for notifications.** At most four show in one corner. Older ones fold into one
 line, "+2 more", so the stack never grows down into the key hint. An error or a warning folds
 last.
-
-**Not restyled yet:** the plain list menu, `lib.registerMenu`. It works, in ox_lib's own look.
 
 The look is all in `web/src/looks.css`. More about it is in `dps/LOOK.md`.
 
@@ -126,4 +133,3 @@ resource is their work. If it is useful to you, they take
 ## Known limits
 
 - **Not yet tried in game as one resource.**
-- The plain list menu is not restyled.
