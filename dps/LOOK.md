@@ -98,7 +98,6 @@ Adding `#flat` to the address shows the plain look.
 - **Not yet proven in game.** It runs on the DPS test server.
 - A good notification and a plain one are close in colour. Bad news is clearly red.
 - The menu panel is mouse only. Keyboard and gamepad on it are planned.
-- The side list, `lib.registerMenu`, is not redrawn yet.
 - Arriving on the tide is done for notifications. The other prompts keep ox_lib's own fade.
 
 ## Credit and licence
