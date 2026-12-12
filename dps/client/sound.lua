@@ -7,5 +7,8 @@ RegisterNetEvent('dps_lib:client:sound', function(name, volume)
     if GetInvokingResource() then return end
     if type(name) ~= 'string' or type(volume) ~= 'number' then return end
 
+    -- The HUD's page plays it. With the HUD stopped there is nothing to play it, and no error.
+    if GetResourceState('dps_hud') ~= 'started' then return end
+
     exports.dps_hud:Sound(name, volume)
 end)

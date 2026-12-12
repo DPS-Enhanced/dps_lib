@@ -1,10 +1,12 @@
-// DPS: which look the page is drawn in. PREVIEW ONLY.
+// DPS: which look the page is drawn in.
 //
-//   flat    what a server shows. Pills on solid navy.
-//   second  the second look, laid over it by looks.css: round, warm, hazy, with the sun.
+//   second  the DPS look, version 2, laid over the components by looks.css. In game the page
+//           always wears this one (see the last lines of main.tsx).
+//   flat    what the components draw by themselves: pills on solid navy. For comparison in a
+//           browser only.
 //
-// The look is one attribute on the body, so no component has to know. In game the attribute is
-// never set and the page is always Flat.
+// The look is one attribute on the body, so no component has to know. Switching it is for a
+// preview in a browser.
 
 export type Look = 'flat' | 'second';
 

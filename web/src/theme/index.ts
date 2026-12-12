@@ -1,9 +1,8 @@
 import { MantineThemeOverride } from '@mantine/core';
 
-// DPS: the look of every ox_lib prompt starts here. Night colours, pill corners, Roboto.
-// A prompt sits over the game world, so it always uses the night set.
-//
-// To change the whole look, change this file and nothing else.
+// DPS: the plain (Flat) base of every ox_lib prompt: night colours, pill corners, Roboto.
+// In game, looks.css lays the DPS look (version 2) over these, so most of what a player sees
+// is set there. To change the look, change looks.css. Change this file only for the base.
 export const dps = {
   panel: '#0e1a2b',
   row: '#1b2e45',

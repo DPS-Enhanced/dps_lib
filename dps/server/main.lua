@@ -53,7 +53,7 @@ CreateThread(function()
         JobMatches(cop, { police = 3 }) == false,
         JobMatches(offDuty, 'police', 0, true) == false,
         JobMatches(nil, 'police') == false,
-        select('#', HexToRgb(DpsTheme.accent)) == 3 and HexToRgb(DpsTheme.accent) == 255,
+        select('#', HexToRgb(DpsTheme.edge)) == 3 and HexToRgb(DpsTheme.edge) == 255,
     }
     local passed = 0
     for i = 1, #checks do if checks[i] then passed = passed + 1 end end

@@ -27,7 +27,7 @@ if (isEnvBrowser()) {
   // DPS: in a browser the look can be switched for a preview, three ways: the switch in the
   // developer drawer, window.dpsLook('second'), or a message { action: 'dpsLook', data: 'second' }.
   // The same for the backing: window.dpsBacking(true), or { action: 'dpsBacking', data: true }.
-  // None of this runs in game, where the page always wears version 1.
+  // None of this runs in game, where the page always wears the DPS look (version 2).
   const preview = window as unknown as { dpsLook: typeof setLook; dpsBacking: typeof setBacking };
   preview.dpsLook = setLook;
   preview.dpsBacking = setBacking;
@@ -37,8 +37,8 @@ if (isEnvBrowser()) {
   });
 }
 
-// DPS: version 1 of the look, locked on 29 Nov 2026, is what the page wears. The older Flat look
-// is kept for comparison in a browser only: open the page with #flat on the end of the address.
+// DPS: the DPS look (version 2, in looks.css) is what the page wears. The plain Flat look is
+// kept for comparison in a browser only: open the page with #flat on the end of the address.
 setLook(isEnvBrowser() && window.location.hash === '#flat' ? 'flat' : 'second');
 
 const root = document.getElementById('root');
