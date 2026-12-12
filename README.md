@@ -46,21 +46,21 @@ The built page ships in `web/build`, so there is nothing to build.
 
 ## The prompts
 
-Each one is drawn from the same values as the HUD's status strip: a block of dark haze, a thin
-orange edge along the bottom, short labels in narrow slanted capitals, soft corners only at the
-outer ends. Orange is a level, or the one thing to press.
+Each one is modelled on the HUD's status strip: a block of dark haze, a thin orange edge along
+the bottom, short labels in narrow slanted capitals. Orange is a level, the edge under a block,
+the mark beside a title, or the thing to press.
 
 | Prompt | How it is drawn |
 |---|---|
-| Notification | A block joined to the right edge of the screen. A small mark says the kind. |
-| Key hint | The key is an orange block joined to its words. Several stack. |
-| Progress bar | One block. The fill is how far along it is. |
+| Notification | A block joined to the right edge of the screen. A small square mark says the kind: orange, green for good news, orange to pink for a warning, red for an error. |
+| Key hint | The key is an orange block joined to its words. Several stack. A line with no key is a quieter block above them. |
+| Progress bar | One block. The orange fill is how far along it is. The label and the percent sit over it. |
 | Progress circle | A ring that fills orange, with the number in the middle |
-| Context menu | A pane with the edge. The row in focus lights up cream and shows one orange block with a verb. |
-| Input box, confirm box | The same pane. Confirm is the one orange block. Cancel is plain words. |
-| Skill check | A thin cream ring. The zone to hit and the key are orange. |
-| Radial | A disc of haze. The wedge under the pointer lights up. |
-| List menu, `lib.registerMenu` | A title and rows, top left. The row in focus is cream. A switch or a choice sits at the end of its row. |
+| Context menu, `lib.registerContext` | A title straight on the game, with an orange mark, then one joined column of cards. There is no pane round them. The card under the mouse lights up cream, slides out, and shows a navy tag with a verb. |
+| Input box, confirm box | A pane of haze with the edge, in the centre. A field is a block of faint cream. Confirm is the one orange block. Cancel is plain words. |
+| Skill check | A thin cream ring on a disc of haze. The zone to hit and the key are orange. |
+| Radial | A disc of haze. The wedge under the pointer lights up cream. Its name shows in the middle. |
+| List menu, `lib.registerMenu` | A title with the orange mark, then one joined column of cards. The card the keyboard is on is cream and slides out. A setting's state is a tag at the end of its card. A setting that is on is lit cream, not orange. |
 
 What they look like. The pictures are from the built page in a browser, not the game.
 
@@ -82,7 +82,7 @@ A few helpers Qbox does not have. They live in the `dps` folder.
 
 | Call | Side | What you get |
 |---|---|---|
-| `exports.dps_lib:GetTheme()` | both | The DPS colours as a table |
+| `exports.dps_lib:GetTheme()` | both | The DPS look's values as a table: colours, faces, corners |
 | `exports.dps_lib:HasJob(source, wanted, minGrade, needDuty)` | server | `true` if the player holds the job, at that grade or above, and is on duty if you ask |
 | `exports.dps_lib:HasJob(wanted, minGrade, needDuty)` | client | The same, for the local player |
 | `exports.dps_lib:GetCitizenId(source)` | server | The citizen ID |

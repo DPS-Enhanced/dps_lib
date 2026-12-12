@@ -16,7 +16,7 @@ license 'LGPL-3.0-or-later AND GPL-3.0-or-later'
 -- Other resources ask "is ox_lib at least version X?" and read it from here. The DPS build's
 -- own number is the line under it.
 version '3.42.2'
-dps_version '1.0.0'
+dps_version '1.0.1'
 
 -- Every resource asks for this library by the name ox_lib: in its manifest, in
 -- '@ox_lib/init.lua', and in exports.ox_lib. This resource answers to that name, so none of

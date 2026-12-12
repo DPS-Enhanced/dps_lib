@@ -14,7 +14,7 @@ directly.
 
 | Call | Side | What you get |
 |---|---|---|
-| `exports.dps_lib:GetTheme()` | both | The DPS colours as a table |
+| `exports.dps_lib:GetTheme()` | both | The DPS look's values as a table: colours, faces, corners |
 | `exports.dps_lib:HasJob(source, wanted, minGrade, needDuty)` | server | `true` if the player holds the job, at that grade or above, and is on duty if you ask |
 | `exports.dps_lib:HasJob(wanted, minGrade, needDuty)` | client | The same, for the local player |
 | `exports.dps_lib:GetCitizenId(source)` | server | The citizen ID: the key to store against |
@@ -77,7 +77,7 @@ No outside script is loaded. The old one fetched a library from the internet eac
 It comes with the pack. `ensure [dps]` starts it. On start the server console prints:
 
 ```
-[dps_lib] v0.1.0 ready, self-check 9/9
+[dps_lib] v1.0.1 (ox_lib 3.42.2) ready, self-check 9/9
 ```
 
 The self-check runs the job rule against sample data on your server. If it does not say 9/9, open
@@ -85,8 +85,21 @@ an issue and paste the line.
 
 ## Configuration
 
-There is no config file. To change the colours, see
-[Change the look](../../../docs/change-the-look.md).
+There is no config file. The look's values for Lua are in `dps/shared/theme.lua`. No page reads
+that file: the prompts take their values from `web/src/looks.css`. More about the look is in
+`LOOK.md`.
+
+The keys `GetTheme()` returns:
+
+| Key | What it is |
+|---|---|
+| `cream`, `creamDim`, `creamFaint` | Words, the quiet second line, the back of a tag |
+| `navy` | Words on cream and on the orange fill |
+| `haze`, `hazePane`, `panelNear` | The back of a block, of a form, and of a tall panel |
+| `fillFrom`, `edge` | The two ends of the orange fill. `edge` is also the line under a block |
+| `low`, `critical` | Levels |
+| `fontLabel`, `fontBody`, `fontNumber` | The three faces |
+| `cornerBlock`, `cornerPhoto`, `cornerTag`, `cornerMark` | Corners, in px on a screen 1080 high |
 
 ## Credit
 
@@ -97,11 +110,16 @@ fresh. The files and his licence text now live in `dps_hud`, in `web/sounds`.
 
 ## Recent changes
 
+- **12 December 2026, v1.0.1.** `GetTheme()` now returns version 2 of the look, the values the
+  DPS Look design system lists. The keys changed: `accent`, `accent2`, `navy2`, `navy3`, `line`, `dim`,
+  `success`, `warning`, `error`, `font` and `radius` are gone. See the table under Configuration.
+  A sound asked for while `dps_hud` is stopped is dropped quietly, with no error. Not yet tried
+  in game.
 - **29 November 2026, v0.3.0.** The sounds now play from the DPS HUD's page. `dps_lib` no longer
   has a page of its own, so the city has one screen layer fewer. Nothing changes for a script
   that plays a sound.
 - **29 November 2026, v0.2.0.** Sounds. `PlaySound` and `PlaySoundNear`, and the two safe
   InteractSound events. Starts clean. Not yet heard in game.
 - **27 November 2026.** First version: theme, `HasJob`, `GetCitizenId`, `GetFullName`, shared style
-  sheet. Starts clean on FiveM for GTAV Enhanced (Cfx Server build 177). Not yet used by another
+  sheet (the style sheet was removed on 7 December 2026). Starts clean on FiveM for GTAV Enhanced (Cfx Server build 177). Not yet used by another
   resource, and the style sheet has not been loaded from another resource's page yet.
