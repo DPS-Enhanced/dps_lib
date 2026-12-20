@@ -1,7 +1,7 @@
 -- dps_lib: sounds.
 --
 -- Plays a short named sound for a player, such as the click of handcuffs. The sounds are files
--- in web/sounds, played by a hidden page in the player's game.
+-- in web/sounds in dps_hud. The DPS HUD's page plays them. dps_lib has no page of its own.
 --
 -- The rule: ONLY THE SERVER can play a sound on someone else.
 --
@@ -14,7 +14,7 @@
 -- out on purpose: play on everyone, and play on a player of your choice.
 
 ---The sounds that exist. A name not on this list is never sent to anyone.
----To add one: put <name>.ogg in web/sounds and add the name here.
+---To add one: put <name>.ogg in web/sounds in dps_hud and add the name here.
 local SOUNDS <const> = {
     Cuff = true,
     Uncuff = true,

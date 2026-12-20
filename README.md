@@ -146,7 +146,8 @@ resource is their work. If it is useful to you, they take
   `LICENSE-ox_lib-LGPL-3.0`. Their notice is in `NOTICE.md`.
 - The DPS kit in the `dps` folder is under **GPL-3.0-or-later**. The full text is in `LICENSE`.
 - The fonts: Barlow Condensed and Unbounded, under the SIL Open Font License. The licence text
-  is beside the font files.
+  for Barlow Condensed is beside the font files, in `web/public/fonts/BarlowCondensed-OFL.txt`.
+  There is no licence file for Unbounded in this resource.
 
 ## Known limits
 
