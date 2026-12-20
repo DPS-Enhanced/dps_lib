@@ -10,9 +10,13 @@ It is for FiveM for GTAV Enhanced.
 
 ## What is changed, and what is not
 
-**Only the `web` folder is changed.** Every Lua file is exactly as Overextended wrote it. So a
-script that uses ox_lib needs no change, and an ox_lib update merges cleanly unless it touches
-the same screens.
+**Nearly all of the change is in the `web` folder.** Two of Overextended's Lua files are
+changed. `resource/init.lua` also offers each function under the name `ox_lib`.
+`resource/version/server.lua` no longer asks Overextended's repository for a newer ox_lib. The
+manifest is changed too, and the `dps` folder adds the DPS kit's own Lua files. Every other Lua
+file is exactly as Overextended wrote it. The full list is in the README, under "What was
+changed from ox_lib". A script that uses ox_lib needs no change, and an ox_lib update merges
+cleanly unless it touches the same files.
 
 It starts from release **3.42.2**. It stays on 3.42.x. Overextended began a large rewrite of the
 main line in November 2026, and this build does not follow it until that ships as a release.
