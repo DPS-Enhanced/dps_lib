@@ -44,6 +44,12 @@ It must start before every script that uses it, the same as ox_lib did.
 
 The built page ships in `web/build`, so there is nothing to build.
 
+Look for this line in the server console:
+
+```
+[dps_lib] v1.0.1 (ox_lib 3.42.2) ready, self-check 9/9
+```
+
 ## The prompts
 
 Each one is modelled on the HUD's status strip: a block of dark haze, a thin orange edge along
@@ -74,7 +80,8 @@ What they look like. The pictures are from the built page in a browser, not the 
 line, "+2 more", so the stack never grows down into the key hint. An error or a warning folds
 last.
 
-The look is all in `web/src/looks.css`. More about it is in `dps/LOOK.md`.
+Most of the look is in `web/src/looks.css`. The plain base under it is in
+`web/src/theme/index.ts`. More about it is in `dps/LOOK.md`.
 
 ## The DPS kit
 
@@ -85,10 +92,17 @@ A few helpers Qbox does not have. They live in the `dps` folder.
 | `exports.dps_lib:GetTheme()` | both | The DPS look's values as a table: colours, faces, corners |
 | `exports.dps_lib:HasJob(source, wanted, minGrade, needDuty)` | server | `true` if the player holds the job, at that grade or above, and is on duty if you ask |
 | `exports.dps_lib:HasJob(wanted, minGrade, needDuty)` | client | The same, for the local player |
+| `exports.dps_lib:JobMatches(job, wanted, minGrade, needDuty)` | both | The same check, on a job table you already hold |
 | `exports.dps_lib:GetCitizenId(source)` | server | The citizen ID |
 | `exports.dps_lib:GetFullName(source)` | server | First and last name of the loaded character |
 | `exports.dps_lib:PlaySound(target, name, volume)` | server | Plays a short sound for one player |
 | `exports.dps_lib:PlaySoundNear(coords, radius, name, volume)` | server | Plays it for everyone near a place |
+
+A sound's `volume` is 0 to 0.6. Only a name on the list at the top of `dps/server/sound.lua`
+is played. The sound itself is played by `dps_hud`, so with the HUD stopped nothing is heard.
+
+The kit also answers two events of the old InteractSound script, for a player's own game:
+`InteractSound_SV:PlayOnSource` and `InteractSound_SV:PlayWithinDistance`.
 
 The kit's own notes are in `dps/KIT.md`.
 
@@ -108,6 +122,10 @@ All of it is here, unchanged: `lib.callback`, `lib.zones`, `lib.points`, `lib.ca
 |---|---|
 | `web/src/looks.css`, and three font files | The DPS look for every prompt |
 | `web/src/features/notifications` | The limit of four, and "+N more" |
+| The other prompt files in `web/src/features`: dialog, menu, progress, skillcheck, textui | Small changes so the look can reach each prompt |
+| `web/src/main.tsx`, `web/src/App.tsx`, `web/src/theme` | They put the look on the page |
+| `web/src/features/dev/preview.ts` | Opens one prompt in a browser, for taking a picture. Never reached in game. |
+| `resource/init.lua` | Each function is also offered under the name `ox_lib`, which `provide` does not cover |
 | The manifest: name, `provide 'ox_lib'`, the kit's files | So it is one resource called `dps_lib` |
 | `resource/version/server.lua` | It no longer asks Overextended's repository for a newer ox_lib. A newer ox_lib is not an update to this build. |
 | `.gitignore` | The built page is kept in the repo, so there is nothing to build to install it |
