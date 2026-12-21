@@ -42,7 +42,7 @@ local openContextMenu = nil
 local function closeContext(_, cb, onExit)
     if cb then cb(1) end
 
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('context')
 
     if not openContextMenu then return end
 
@@ -60,7 +60,7 @@ function lib.showContext(id)
     local data = contextMenus[id]
     openContextMenu = id
 
-    lib.setNuiFocus(false)
+    lib.setNuiFocus(false, nil, 'context')
 
     SendNuiMessage(json.encode({
         action = 'showContext',
@@ -119,7 +119,7 @@ RegisterNUICallback('clickContext', function(id, cb)
     openContextMenu = nil
 
     SendNUIMessage({ action = 'hideContext' })
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('context')
 
     if data.onSelect then data.onSelect(data.args) end
     if data.event then TriggerEvent(data.event, data.args) end

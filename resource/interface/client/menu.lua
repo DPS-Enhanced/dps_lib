@@ -65,6 +65,9 @@ function lib.showMenu(id, startIndex)
     
     if not openMenu then
         local control = cache.game == 'fivem' and 140 or 0xE30CD707
+        -- DPS: aim and the other attack and melee controls. The menu shares the keyboard with
+        -- the game, so these would otherwise still work behind it.
+        local combat <const> = cache.game == 'fivem' and { 25, 141, 142, 257, 263, 264 } or {}
 
         CreateThread(function()
             while openMenu do
@@ -74,6 +77,7 @@ function lib.showMenu(id, startIndex)
                         HudWeaponWheelIgnoreSelection()  -- Not a REDM native
                     end
                     DisableControlAction(0, control, true)
+                    for i = 1, #combat do DisableControlAction(0, combat[i], true) end
                 end
                 Wait(0)
             end
@@ -81,7 +85,7 @@ function lib.showMenu(id, startIndex)
     end
 
     openMenu = menu
-    lib.setNuiFocus(not menu.disableInput, true)
+    lib.setNuiFocus(not menu.disableInput, true, 'menu')
 
     SendNUIMessage({
         action = 'setMenu',
@@ -101,7 +105,7 @@ function lib.hideMenu(onExit)
 
     if not menu then return end
 
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('menu')
 
     if onExit and menu.onClose then
         menu.onClose()
@@ -140,7 +144,7 @@ RegisterNUICallback('confirmSelected', function(data, cb)
     if not menu then return end
 
     if menu.options[data[1]].close ~= false then
-        lib.resetNuiFocus()
+        lib.resetNuiFocus('menu')
         openMenu = nil
     end
 
@@ -196,7 +200,7 @@ end)
 
 RegisterNUICallback('closeMenu', function(data, cb)
     cb(1)
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('menu')
 
     local menu = openMenu
 

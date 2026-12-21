@@ -65,10 +65,6 @@ end
 
 local function closeCreator(cancel)
 	if not cancel then
-		if zoneType == 'poly' then
-			points[#points + 1] = vec(xCoord, yCoord)
-		end
-
         ---@type string[]?
 		local input = lib.inputDialog(('Name your %s Zone'):format(firstToUpper(zoneType)), {
             { type = 'input', label = 'Name', placeholder = 'none' },
@@ -80,6 +76,10 @@ local function closeCreator(cancel)
         })
 
         if not input then return end
+
+		if zoneType == 'poly' then
+			points[#points + 1] = vec(xCoord, yCoord)
+		end
 
         format = input[2]
 

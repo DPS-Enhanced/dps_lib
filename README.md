@@ -47,7 +47,7 @@ The built page ships in `web/build`, so there is nothing to build.
 Look for this line in the server console:
 
 ```
-[dps_lib] v1.0.1 (ox_lib 3.42.2) ready, self-check 9/9
+[dps_lib] v1.0.2 (ox_lib 3.42.2) ready, self-check 9/9
 ```
 
 ## The prompts
@@ -79,6 +79,22 @@ What they look like. The pictures are from the built page in a browser, not the 
 **Two rules for notifications.** At most four show in one corner. Older ones fold into one
 line, "+2 more", so the stack never grows down into the key hint. An error or a warning folds
 last.
+
+**Keys in the prompts.** Not seen in game yet.
+
+| Prompt | Esc and Backspace | While it is open |
+|---|---|---|
+| Context menu | Back to the menu above, if `menu =` names one. In a top menu, close. | The game gets no keys |
+| List menu | Close | Firing, aim and melee are off. Movement stays on. |
+| Radial | A page back, then the menu above, then close. Right click does the same, but does not close. | Firing, aim, melee and looking round are off |
+| Input box, confirm box | Esc cancels. Backspace is for typing. | The game gets no keys |
+
+Two prompts can be open at once, for example a list menu whose item opens an input box. When
+the top one closes, the one under it gets the keyboard back.
+
+A confirm box given a time limit returns `'timeout'` when the time runs out.
+
+A hold key made with `lib.addKeybind` is let go even when the key comes up on the pause map.
 
 Most of the look is in `web/src/looks.css`. The plain base under it is in
 `web/src/theme/index.ts`. More about it is in `dps/LOOK.md`.
@@ -124,6 +140,12 @@ All of it is here, unchanged: `lib.callback`, `lib.zones`, `lib.points`, `lib.ca
 | `web/src/features/notifications` | The limit of four, and "+N more" |
 | The other prompt files in `web/src/features`: dialog, menu, progress, skillcheck, textui | Small changes so the look can reach each prompt |
 | `web/src/main.tsx`, `web/src/App.tsx`, `web/src/theme` | They put the look on the page |
+| `resource/interface/client/main.lua`, and the focus calls in the prompt files beside it | Each prompt takes and gives back the keyboard under its own name, so closing one does not take it from another |
+| `resource/interface/client/menu.lua`, `radial.lua` | Aim and melee are off while a list menu or the radial is open |
+| `resource/interface/client/alert.lua` | A time-out returns `'timeout'`. It used to raise an error in the script that asked. |
+| `imports/addKeybind/client.lua` | A key let go on the pause map is still let go |
+| `resource/zoneCreator/client.lua` | Cancelling the name box no longer adds a point to the zone |
+| `web/src/features/menu/context/ContextMenu.tsx`, `menu/radial/index.tsx` | Esc and Backspace go back one step |
 | `web/src/features/dev/preview.ts` | Opens one prompt in a browser, for taking a picture. Never reached in game. |
 | `resource/init.lua` | Each function is also offered under the name `ox_lib`, which `provide` does not cover |
 | The manifest: name, `provide 'ox_lib'`, the kit's files | So it is one resource called `dps_lib` |

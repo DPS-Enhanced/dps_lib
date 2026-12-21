@@ -18,7 +18,7 @@ function lib.skillCheck(difficulty, inputs)
     if skillcheck then return end
     skillcheck = promise:new()
 
-    lib.setNuiFocus(false, true)
+    lib.setNuiFocus(false, true, 'skillcheck')
     SendNUIMessage({
         action = 'startSkillCheck',
         data = {
@@ -47,7 +47,7 @@ RegisterNUICallback('skillCheckOver', function(success, cb)
     cb(1)
 
     if skillcheck then
-        lib.resetNuiFocus()
+        lib.resetNuiFocus('skillcheck')
 
         skillcheck:resolve(success)
         skillcheck = nil

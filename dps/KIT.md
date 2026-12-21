@@ -77,7 +77,7 @@ No outside script is loaded. The old one fetched a library from the internet eac
 It comes with the pack. `ensure [dps]` starts it. On start the server console prints:
 
 ```
-[dps_lib] v1.0.1 (ox_lib 3.42.2) ready, self-check 9/9
+[dps_lib] v1.0.2 (ox_lib 3.42.2) ready, self-check 9/9
 ```
 
 The self-check runs the job rule against sample data on your server. If it does not say 9/9, open
@@ -110,6 +110,11 @@ fresh. The files and his licence text now live in `dps_hud`, in `web/sounds`.
 
 ## Recent changes
 
+- **21 December 2026, v1.0.2.** Keys in the prompts. Esc and Backspace go back one step in a
+  context menu and in the radial. A prompt closing no longer takes the keyboard from another
+  prompt under it. Aim and melee are off while a list menu or the radial is open. A hold key let
+  go on the pause map is let go. A confirm box that times out returns `'timeout'`. The table is
+  in the README, under "The prompts".
 - **12 December 2026, v1.0.1.** `GetTheme()` now returns version 2 of the look, the values the
   DPS Look design system lists. The keys changed: `accent`, `accent2`, `navy2`, `navy3`, `line`, `dim`,
   `success`, `warning`, `error`, `font` and `radius` are gone. See the table under Configuration.

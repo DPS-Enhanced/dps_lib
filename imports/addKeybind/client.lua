@@ -70,7 +70,10 @@ function lib.addKeybind(data)
     end)
 
     RegisterCommand('-' .. data.name, function()
-        if data.disabled or (IsPauseMenuActive() and not data.allowInPauseMenu) then return end
+        if data.disabled then return end
+        -- DPS: a key that went down in the game and comes up on the pause map is still let go.
+        -- Throwing that release away left hold keys (the eye, the radio) stuck on.
+        if not data.isPressed and IsPauseMenuActive() and not data.allowInPauseMenu then return end
         data.isPressed = false
         if data.onReleased then data:onReleased() end
     end)

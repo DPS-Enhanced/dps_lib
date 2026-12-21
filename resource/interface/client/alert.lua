@@ -21,7 +21,7 @@ local alertId = 0
 
 ---@param data AlertDialogProps
 ---@param timeout? number Force the window to timeout after `x` milliseconds.
----@return 'cancel' | 'confirm' | nil
+---@return 'cancel' | 'confirm' | 'timeout' | string | nil
 function lib.alertDialog(data, timeout)
     if alert then return end
 
@@ -29,7 +29,7 @@ function lib.alertDialog(data, timeout)
     alertId = id
     alert = promise.new()
 
-    lib.setNuiFocus(false)
+    lib.setNuiFocus(false, nil, 'alert')
     SendNUIMessage({
         action = 'sendAlert',
         data = data
@@ -48,7 +48,7 @@ end
 function lib.closeAlertDialog(reason)
     if not alert then return end
 
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('alert')
     SendNUIMessage({
         action = 'closeAlertDialog'
     })
@@ -56,12 +56,13 @@ function lib.closeAlertDialog(reason)
     local p = alert
     alert = nil
 
-    if reason then p:reject(reason) else p:resolve() end
+    -- DPS: a time-out is an answer, not an error in the script that asked.
+    p:resolve(reason)
 end
 
 RegisterNUICallback('closeAlert', function(data, cb)
     cb(1)
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('alert')
 
     local promise = alert --[[@as promise]]
     alert = nil
