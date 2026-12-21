@@ -79,18 +79,22 @@ const ContextMenu: React.FC = () => {
     fetchNui('closeContext');
   };
 
-  // Hides the context menu on ESC
+  // DPS: Esc and Backspace go back one step. In a menu with a parent that is the parent menu;
+  // in a top menu it closes.
   useEffect(() => {
     if (!visible) return;
 
     const keyHandler = (e: KeyboardEvent) => {
-      if (['Escape'].includes(e.code)) closeContext();
+      if (!['Escape', 'Backspace'].includes(e.code)) return;
+
+      if (contextMenu.menu) openMenu(contextMenu.menu);
+      else closeContext();
     };
 
     window.addEventListener('keydown', keyHandler);
 
     return () => window.removeEventListener('keydown', keyHandler);
-  }, [visible]);
+  }, [visible, contextMenu]);
 
   useNuiEvent('hideContext', () => setVisible(false));
 

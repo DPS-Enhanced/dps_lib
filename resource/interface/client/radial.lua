@@ -140,7 +140,7 @@ local function onRadialOpen(id)
     rootRadial = radial
     table.wipe(menuHistory)
 
-    lib.setNuiFocus(true)
+    lib.setNuiFocus(true, nil, 'radial')
     SetCursorLocation(0.5, 0.5)
 
     showRadial(id)
@@ -149,7 +149,14 @@ local function onRadialOpen(id)
         DisablePlayerFiring(cache.playerId, true)
         DisableControlAction(0, 1, true)
         DisableControlAction(0, 2, true)
+        -- DPS: aim, attack and melee. Right click means "back" here, so it must not also aim.
+        DisableControlAction(0, 25, true)
+        DisableControlAction(0, 140, true)
+        DisableControlAction(0, 141, true)
         DisableControlAction(0, 142, true)
+        DisableControlAction(0, 257, true)
+        DisableControlAction(0, 263, true)
+        DisableControlAction(0, 264, true)
         DisableControlAction(2, 199, true)
         DisableControlAction(2, 200, true)
         Wait(0)
@@ -179,7 +186,7 @@ function lib.hideRadial()
         data = false
     })
 
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('radial')
     table.wipe(menuHistory)
 
     isOpen = false
@@ -347,7 +354,7 @@ RegisterNUICallback('radialClose', function(_, cb)
 
     if not isOpen then return end
 
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('radial')
 
     isOpen = false
     currentRadial = nil

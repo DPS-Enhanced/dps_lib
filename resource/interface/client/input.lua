@@ -55,7 +55,7 @@ function lib.inputDialog(heading, rows, options)
             or row
     end
 
-    lib.setNuiFocus(false)
+    lib.setNuiFocus(false, nil, 'input')
     SendNUIMessage({
         action = 'openDialog',
         data = {
@@ -71,7 +71,7 @@ end
 function lib.closeInputDialog()
     if not input then return end
 
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('input')
     SendNUIMessage({
         action = 'closeInputDialog'
     })
@@ -82,7 +82,7 @@ end
 
 RegisterNUICallback('inputData', function(data, cb)
     cb(1)
-    lib.resetNuiFocus()
+    lib.resetNuiFocus('input')
 
     local promise = input
     input = nil

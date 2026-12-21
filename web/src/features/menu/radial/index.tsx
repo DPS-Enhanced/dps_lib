@@ -135,6 +135,27 @@ const RadialMenu: React.FC = () => {
     setVisible(true);
   });
 
+  // DPS: Esc and Backspace go back one step, the same as the middle button: a page back, then
+  // the menu above, then close.
+  useEffect(() => {
+    if (!visible) return;
+
+    const keyHandler = async (e: KeyboardEvent) => {
+      if (!['Escape', 'Backspace'].includes(e.code)) return;
+
+      if (menu.page > 1) await changePage();
+      else if (menu.sub) fetchNui('radialBack');
+      else {
+        setVisible(false);
+        fetchNui('radialClose');
+      }
+    };
+
+    window.addEventListener('keydown', keyHandler);
+
+    return () => window.removeEventListener('keydown', keyHandler);
+  }, [visible, menu]);
+
   useNuiEvent('refreshItems', (data: RadialMenuItem[]) => {
     setMenu({ ...menu, items: data });
   });
