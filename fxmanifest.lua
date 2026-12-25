@@ -5,8 +5,8 @@ games { 'rdr3', 'gta5' }
 rdr3_warning 'I acknowledge that this is a prerelease build of RedM, and I am aware my resources *will* become incompatible once RedM ships.'
 
 name 'dps_lib'
-author 'DPS Enhanced, built on ox_lib by Overextended'
-description 'The DPS library: every prompt in the DPS look, the shared helpers a city needs, and a few DPS ones. Built on ox_lib by Overextended.'
+author 'DPS Enhanced'
+description 'The DPS library: every prompt in the DPS look, the shared helpers a city needs, and a few DPS ones.'
 repository 'https://github.com/DPS-Enhanced/dps_lib'
 -- The parts that come from ox_lib keep its licence, LGPL-3.0-or-later. The DPS kit in the
 -- dps folder is GPL-3.0-or-later. Both licence texts are in this folder. See NOTICE.md.
